@@ -3,12 +3,11 @@ package com.example.demo.api.controller;
 import com.example.demo.api.model.User;
 import com.example.demo.service.UserService;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.http.MediaType;
 
 import java.util.Optional;
 
@@ -23,7 +22,8 @@ public class UserControllerTest {
     @Autowired
     private MockMvc mockMvc;
 
-    @ExtendWith(MockitoExtension.class)
+    // Provide a Spring-managed mock so the WebMvc test context can autowire it into the controller
+    @MockBean
     private UserService userService;
 
     @Test
@@ -46,7 +46,10 @@ public class UserControllerTest {
 
         mockMvc.perform(get("/user")
                         .param("id", "999"))
-                .andExpect(status().isOk());
+                .andExpect(status().isNotFound())
+                .andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
+                .andExpect(jsonPath("$.error").value("User not found"))
+                .andExpect(jsonPath("$.id").value(999));
 
     }
 }

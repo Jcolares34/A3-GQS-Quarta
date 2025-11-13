@@ -1,0 +1,12 @@
+{
+  "name": "demo-api-postman",
+  "version": "1.0.0",
+  "description": "Postman collection and scripts to test Demo API endpoints",
+  "scripts": {
+    "test": "newman run collection-demo-api.json -e environment-demo-api.json --reporters cli,json --reporter-json-export reports/newman-report.json"
+  },
+  "devDependencies": {
+    "newman": "^5.4.0"
+  }
+}
+

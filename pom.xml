@@ -7,7 +7,8 @@
 	<parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
-		<version>3.4.0</version>
+		<!-- Downgrade to a Spring Boot 3.3.x release to avoid the @MockBean deprecation warning introduced in 3.4.0 -->
+		<version>3.3.12</version>
 		<relativePath/>
 	</parent>
 
@@ -44,6 +45,21 @@
 			<plugin>
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
+				<configuration>
+					<!-- Explicit main class so the packaged jar knows the Spring Boot entry point -->
+					<mainClass>com.example.demo.DemoApplication</mainClass>
+				</configuration>
+			</plugin>
+
+			<!-- Ensure tests run with Byte Buddy experimental flag on newer JDKs (e.g. Java 24) -->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-surefire-plugin</artifactId>
+				<version>3.2.5</version>
+				<configuration>
+					<!-- Pass JVM system property to the forked test JVM to allow Byte Buddy experimental support -->
+					<argLine>-Dnet.bytebuddy.experimental=true</argLine>
+				</configuration>
 			</plugin>
 		</plugins>
 	</build>
