@@ -1,0 +1,7 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1763433388311,143,GET user exists,200,,Thread Group - 1 user 1-1,text,true,,226,183,1,1,http://localhost:4949/user?id=1,140,0,18
+1763433388991,4,GET user not found,404,,Thread Group - 1 user 1-1,text,false,,207,184,1,1,http://localhost:4949/user?id=99,4,0,0
+1763433524581,34,GET user exists,200,,Thread Group - 1 user 1-1,text,true,,226,183,1,1,http://localhost:4949/user?id=1,30,0,23
+1763433525196,3,GET user not found,404,,Thread Group - 1 user 1-1,text,false,,207,184,1,1,http://localhost:4949/user?id=99,3,0,0
+1763433819490,33,GET user exists,200,,Thread Group - 1 user 1-1,text,true,,226,183,1,1,http://localhost:4949/user?id=1,30,0,22
+1763433820094,3,GET user not found,404,,Thread Group - 1 user 1-1,text,false,,207,184,1,1,http://localhost:4949/user?id=99,3,0,0

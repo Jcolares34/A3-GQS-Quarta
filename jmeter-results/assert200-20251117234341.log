@@ -1,0 +1,62 @@
+2025-11-17 23:43:42,701 INFO o.a.j.u.JMeterUtils: Setting Locale to en_EN
+2025-11-17 23:43:42,724 INFO o.a.j.JMeter: Loading user properties from: C:\Users\jcola\Pictures\A3 GQS\apache-jmeter-5.6.3\apache-jmeter-5.6.3\bin\user.properties
+2025-11-17 23:43:42,724 INFO o.a.j.JMeter: Loading system properties from: C:\Users\jcola\Pictures\A3 GQS\apache-jmeter-5.6.3\apache-jmeter-5.6.3\bin\system.properties
+2025-11-17 23:43:42,732 INFO o.a.j.JMeter: Copyright (c) 1998-2024 The Apache Software Foundation
+2025-11-17 23:43:42,732 INFO o.a.j.JMeter: Version 5.6.3
+2025-11-17 23:43:42,732 INFO o.a.j.JMeter: java.version=21.0.9
+2025-11-17 23:43:42,733 INFO o.a.j.JMeter: java.vm.name=Java HotSpot(TM) 64-Bit Server VM
+2025-11-17 23:43:42,733 INFO o.a.j.JMeter: os.name=Windows 11
+2025-11-17 23:43:42,733 INFO o.a.j.JMeter: os.arch=amd64
+2025-11-17 23:43:42,733 INFO o.a.j.JMeter: os.version=10.0
+2025-11-17 23:43:42,733 INFO o.a.j.JMeter: file.encoding=UTF-8
+2025-11-17 23:43:42,733 INFO o.a.j.JMeter: java.awt.headless=true
+2025-11-17 23:43:42,733 INFO o.a.j.JMeter: Max memory     =1073741824
+2025-11-17 23:43:42,733 INFO o.a.j.JMeter: Available Processors =8
+2025-11-17 23:43:42,757 INFO o.a.j.JMeter: Default Locale=English (EN)
+2025-11-17 23:43:42,758 INFO o.a.j.JMeter: JMeter  Locale=English (EN)
+2025-11-17 23:43:42,758 INFO o.a.j.JMeter: JMeterHome=C:\Users\jcola\Pictures\A3 GQS\apache-jmeter-5.6.3\apache-jmeter-5.6.3
+2025-11-17 23:43:42,758 INFO o.a.j.JMeter: user.dir  =C:\Users\jcola\Pictures\A3 GQS\demo
+2025-11-17 23:43:42,758 INFO o.a.j.JMeter: PWD       =C:\Users\jcola\Pictures\A3 GQS\demo
+2025-11-17 23:43:42,761 INFO o.a.j.JMeter: IP: 192.168.1.5 Name: NoteJulia FullName: NoteJulia
+2025-11-17 23:43:42,783 INFO o.a.j.s.FileServer: Default base='C:\Users\jcola\Pictures\A3 GQS\demo'
+2025-11-17 23:43:42,785 INFO o.a.j.s.FileServer: Set new base='C:\Users\jcola\Pictures\A3 GQS\demo\jmeter-tests'
+2025-11-17 23:43:42,975 INFO o.a.j.s.SaveService: Testplan (JMX) version: 2.2. Testlog (JTL) version: 2.2
+2025-11-17 23:43:43,000 INFO o.a.j.s.SaveService: Using SaveService properties version 5.0
+2025-11-17 23:43:43,002 INFO o.a.j.s.SaveService: Using SaveService properties file encoding UTF-8
+2025-11-17 23:43:43,005 INFO o.a.j.s.SaveService: Loading file: C:\Users\jcola\Pictures\A3 GQS\demo\jmeter-tests\Assert Response Code 200.jmx
+2025-11-17 23:43:43,056 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/html is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2025-11-17 23:43:43,056 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xhtml+xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2025-11-17 23:43:43,056 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2025-11-17 23:43:43,056 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2025-11-17 23:43:43,056 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/vnd.wap.wml is org.apache.jmeter.protocol.http.parser.RegexpHTMLParser
+2025-11-17 23:43:43,056 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/css is org.apache.jmeter.protocol.http.parser.CssParser
+2025-11-17 23:43:43,093 INFO o.a.j.JMeter: Creating summariser <summary>
+2025-11-17 23:43:43,106 INFO o.a.j.e.StandardJMeterEngine: Running the test!
+2025-11-17 23:43:43,107 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2025-11-17 23:43:43,107 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2025-11-17 23:43:43,111 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must contain the string: '.functions.'
+2025-11-17 23:43:43,111 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must not contain the string: '.gui.'
+2025-11-17 23:43:43,160 INFO o.a.j.r.ClassFinder: Will scan jar C:\Users\jcola\Pictures\A3 GQS\apache-jmeter-5.6.3\apache-jmeter-5.6.3\lib\ext\jmeter-plugins-manager-1.11.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.functions.Function], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2025-11-17 23:43:43,251 INFO o.a.j.r.ClassFinder: Will scan jar C:\Users\jcola\Pictures\A3 GQS\apache-jmeter-5.6.3\apache-jmeter-5.6.3\lib\ext\jmeter-plugins-casutg-3.1.1.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.functions.Function], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2025-11-17 23:43:43,517 INFO o.a.j.JMeter: Running test (1763433823517)
+2025-11-17 23:43:43,534 INFO o.a.j.e.StandardJMeterEngine: Starting ThreadGroup: 1 : Thread Group - 1 user
+2025-11-17 23:43:43,535 INFO o.a.j.e.StandardJMeterEngine: Starting 1 threads for group Thread Group - 1 user.
+2025-11-17 23:43:43,535 INFO o.a.j.e.StandardJMeterEngine: Thread will continue on error
+2025-11-17 23:43:43,535 INFO o.a.j.t.ThreadGroup: Starting thread group... number=1 threads=1 ramp-up=1 delayedStart=false
+2025-11-17 23:43:43,541 INFO o.a.j.t.ThreadGroup: Started thread group number 1
+2025-11-17 23:43:43,541 INFO o.a.j.e.StandardJMeterEngine: All thread groups have been started
+2025-11-17 23:43:43,543 INFO o.a.j.t.JMeterThread: Thread started: Thread Group - 1 user 1-1
+2025-11-17 23:43:43,561 INFO o.a.j.p.h.s.HTTPHCAbstractImpl: Local host = NoteJulia
+2025-11-17 23:43:43,569 INFO o.a.j.p.h.s.HTTPHC4Impl: HTTP request retry count = 0
+2025-11-17 23:43:43,571 INFO o.a.j.s.SampleResult: Note: Sample TimeStamps are START times
+2025-11-17 23:43:43,571 INFO o.a.j.s.SampleResult: sampleresult.default.encoding is set to UTF-8
+2025-11-17 23:43:43,571 INFO o.a.j.s.SampleResult: sampleresult.useNanoTime=true
+2025-11-17 23:43:43,571 INFO o.a.j.s.SampleResult: sampleresult.nanoThreadSleep=5000
+2025-11-17 23:43:44,274 INFO o.a.j.a.J.Assert user exists (code 200 + body): JSR223 assert user exists - responseCode=200
+2025-11-17 23:43:44,275 INFO o.a.j.a.J.Assert user exists (code 200 + body): JSR223 assert user exists - body={"id":1,"name":"Ida","age":32,"email":"ida@mail.com"}
+2025-11-17 23:43:44,300 INFO o.a.j.a.J.Assert user not found (code 404 + body): JSR223 assert user not found - responseCode=404
+2025-11-17 23:43:44,300 INFO o.a.j.a.J.Assert user not found (code 404 + body): JSR223 assert user not found - body={"error":"User not found","id":99}
+2025-11-17 23:43:44,301 INFO o.a.j.t.JMeterThread: Thread is done: Thread Group - 1 user 1-1
+2025-11-17 23:43:44,301 INFO o.a.j.t.JMeterThread: Thread finished: Thread Group - 1 user 1-1
+2025-11-17 23:43:44,302 INFO o.a.j.e.StandardJMeterEngine: Notifying test listeners of end of test
+2025-11-17 23:43:44,305 INFO o.a.j.r.Summariser: summary =      2 in 00:00:01 =    2.5/s Avg:    20 Min:     3 Max:    38 Err:     1 (50.00%)
