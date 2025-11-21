@@ -62,6 +62,152 @@
           }
         }
       ]
+    },
+    {
+      "name": "Get all users - /users",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/users",
+          "path": [
+            "users"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Response is JSON array', function () { pm.response.to.be.json; var json = pm.response.json(); pm.expect(Array.isArray(json)).to.be.true; });",
+              "pm.test('Contains expected users', function () { var json = pm.response.json(); var names = json.map(u => u.name); pm.expect(names).to.include.members(['Ida','Hans']); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get user address - exists",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/user/address?userId={{userId}}",
+          "query": [
+            { "key": "userId", "value": "{{userId}}" }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Response is valid JSON', function () { pm.response.to.be.json; });",
+              "pm.test('Address contains expected fields', function () { var json = pm.response.json(); pm.expect(json).to.have.property('city'); pm.expect(json).to.have.property('street'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get user address - not found",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/user/address?userId={{userId}}",
+          "query": [
+            { "key": "userId", "value": "{{userId}}" }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 404', function () { pm.response.to.have.status(404); });",
+              "pm.test('Response is JSON error with expected message', function () { pm.response.to.be.json; var json = pm.response.json(); var expected = Number(pm.environment.get('userId')); pm.expect(json.error).to.eql('Endereço não encontrado para o usuário ' + expected); pm.expect(json.id).to.eql(expected); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get user complete - id=3 (exists with address)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/user/complete?id=3",
+          "query": [
+            { "key": "id", "value": "3" }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Response has user and address', function () { pm.response.to.be.json; var json = pm.response.json(); pm.expect(json.user).to.be.an('object'); pm.expect(json.user.name).to.eql('Lars'); pm.expect(json.address).to.be.an('object'); pm.expect(json.address.city).to.eql('Belo Horizonte'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get user complete - id=5 (exists no address)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/user/complete?id=5",
+          "query": [
+            { "key": "id", "value": "5" }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('User exists and address is null', function () { pm.response.to.be.json; var json = pm.response.json(); pm.expect(json.user.name).to.eql('Eva'); pm.expect(json.address).to.be.null; });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get user complete - id=999 (not found)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/user/complete?id=999",
+          "query": [
+            { "key": "id", "value": "999" }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 404', function () { pm.response.to.have.status(404); });",
+              "pm.test('Error message is Usuário não encontrado', function () { pm.response.to.be.json; var json = pm.response.json(); pm.expect(json.error).to.eql('Usuário não encontrado'); pm.expect(json.id).to.eql(999); });"
+            ]
+          }
+        }
+      ]
     }
   ]
 }

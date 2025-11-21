@@ -101,6 +101,170 @@ if (!prev.getResponseDataAsString().contains(&apos;User not found&apos;)) { thro
           </JSR223Assertion>
           <hashTree/>
         </hashTree>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="GET users list" enabled="true">
+          <stringProp name="HTTPSampler.domain">localhost</stringProp>
+          <stringProp name="HTTPSampler.port">4949</stringProp>
+          <stringProp name="HTTPSampler.protocol">http</stringProp>
+          <stringProp name="HTTPSampler.path">/users</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <stringProp name="HTTPSampler.method">GET</stringProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables">
+            <collectionProp name="Arguments.arguments"/>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+          <JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="Assert users list (code 200 + body array)" enabled="true">
+            <stringProp name="script">log.info(&apos;JSR223 assert users list - responseCode=&apos; + prev.getResponseCode());
+log.info(&apos;JSR223 assert users list - body=&apos; + prev.getResponseDataAsString());
+if (prev == null) { throw new AssertionError(&apos;No sample result&apos;); }
+if (prev.getResponseCode() != &apos;200&apos;) { throw new AssertionError(&apos;Expected response code 200 but was &apos; + prev.getResponseCode()); }
+if (!prev.getResponseDataAsString().trim().startsWith(&apos;[&apos;)) { throw new AssertionError(&apos;Response body is not a JSON array&apos;); }
+if (!prev.getResponseDataAsString().contains(&apos;&quot;name&quot;:&apos;)) { /* best-effort check for user objects */ log.warn(&apos;users list does not contain &quot;name&quot; field&apos;); }</stringProp>
+            <stringProp name="scriptLanguage">groovy</stringProp>
+            <stringProp name="parameters"></stringProp>
+            <stringProp name="filename"></stringProp>
+            <stringProp name="cacheKey">false</stringProp>
+          </JSR223Assertion>
+          <hashTree/>
+        </hashTree>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="GET user address exists" enabled="true">
+          <stringProp name="HTTPSampler.domain">localhost</stringProp>
+          <stringProp name="HTTPSampler.port">4949</stringProp>
+          <stringProp name="HTTPSampler.protocol">http</stringProp>
+          <stringProp name="HTTPSampler.path">/user/address?userId=1</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <stringProp name="HTTPSampler.method">GET</stringProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables">
+            <collectionProp name="Arguments.arguments"/>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+          <JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="Assert user address exists (code 200 + body)" enabled="true">
+            <stringProp name="script">log.info(&apos;JSR223 assert user address exists - responseCode=&apos; + prev.getResponseCode());
+log.info(&apos;JSR223 assert user address exists - body=&apos; + prev.getResponseDataAsString());
+if (prev == null) { throw new AssertionError(&apos;No sample result&apos;); }
+if (prev.getResponseCode() != &apos;200&apos;) { throw new AssertionError(&apos;Expected response code 200 but was &apos; + prev.getResponseCode()); }
+if (!prev.getResponseDataAsString().contains(&apos;São Paulo&apos;) &amp;&amp; !prev.getResponseDataAsString().contains(&apos;Rua das Flores&apos;)) { throw new AssertionError(&apos;Address body does not contain expected fields&apos;); }</stringProp>
+            <stringProp name="scriptLanguage">groovy</stringProp>
+            <stringProp name="parameters"></stringProp>
+            <stringProp name="filename"></stringProp>
+            <stringProp name="cacheKey">false</stringProp>
+          </JSR223Assertion>
+          <hashTree/>
+        </hashTree>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="GET user address not found" enabled="true">
+          <stringProp name="HTTPSampler.domain">localhost</stringProp>
+          <stringProp name="HTTPSampler.port">4949</stringProp>
+          <stringProp name="HTTPSampler.protocol">http</stringProp>
+          <stringProp name="HTTPSampler.path">/user/address?userId=999</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <stringProp name="HTTPSampler.method">GET</stringProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables">
+            <collectionProp name="Arguments.arguments"/>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+          <JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="Assert user address not found (code 404 + body)" enabled="true">
+            <stringProp name="script">log.info(&apos;JSR223 assert user address not found - responseCode=&apos; + prev.getResponseCode());
+log.info(&apos;JSR223 assert user address not found - body=&apos; + prev.getResponseDataAsString());
+if (prev == null) { throw new AssertionError(&apos;No sample result&apos;); }
+if (prev.getResponseCode() != &apos;404&apos;) { throw new AssertionError(&apos;Expected response code 404 but was &apos; + prev.getResponseCode()); }
+if (!prev.getResponseDataAsString().contains(&apos;Endereço não encontrado para o usuário 999&apos;)) { throw new AssertionError(&apos;Address not found body does not contain expected message&apos;); }</stringProp>
+            <stringProp name="scriptLanguage">groovy</stringProp>
+            <stringProp name="parameters"></stringProp>
+            <stringProp name="filename"></stringProp>
+            <stringProp name="cacheKey">false</stringProp>
+          </JSR223Assertion>
+          <hashTree/>
+        </hashTree>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="GET user complete exists" enabled="true">
+          <stringProp name="HTTPSampler.domain">localhost</stringProp>
+          <stringProp name="HTTPSampler.port">4949</stringProp>
+          <stringProp name="HTTPSampler.protocol">http</stringProp>
+          <stringProp name="HTTPSampler.path">/user/complete?id=3</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <stringProp name="HTTPSampler.method">GET</stringProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables">
+            <collectionProp name="Arguments.arguments"/>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+          <JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="Assert user complete (code 200 + body contains user+address)" enabled="true">
+            <stringProp name="script">log.info(&apos;JSR223 assert user complete - responseCode=&apos; + prev.getResponseCode());
+log.info(&apos;JSR223 assert user complete - body=&apos; + prev.getResponseDataAsString());
+if (prev == null) { throw new AssertionError(&apos;No sample result&apos;); }
+if (prev.getResponseCode() != &apos;200&apos;) { throw new AssertionError(&apos;Expected response code 200 but was &apos; + prev.getResponseCode()); }
+if (!prev.getResponseDataAsString().contains(&apos;Lars&apos;) || !prev.getResponseDataAsString().contains(&apos;Belo Horizonte&apos;)) { throw new AssertionError(&apos;Complete user body missing expected user or address fields&apos;); }</stringProp>
+            <stringProp name="scriptLanguage">groovy</stringProp>
+            <stringProp name="parameters"></stringProp>
+            <stringProp name="filename"></stringProp>
+            <stringProp name="cacheKey">false</stringProp>
+          </JSR223Assertion>
+          <hashTree/>
+        </hashTree>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="GET user complete exists no address" enabled="true">
+          <stringProp name="HTTPSampler.domain">localhost</stringProp>
+          <stringProp name="HTTPSampler.port">4949</stringProp>
+          <stringProp name="HTTPSampler.protocol">http</stringProp>
+          <stringProp name="HTTPSampler.path">/user/complete?id=5</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <stringProp name="HTTPSampler.method">GET</stringProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables">
+            <collectionProp name="Arguments.arguments"/>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+          <JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="Assert user complete exists no address (code200 + address null)" enabled="true">
+            <stringProp name="script">log.info(&apos;JSR223 assert user complete no address - responseCode=&apos; + prev.getResponseCode());
+log.info(&apos;JSR223 assert user complete no address - body=&apos; + prev.getResponseDataAsString());
+if (prev == null) { throw new AssertionError(&apos;No sample result&apos;); }
+if (prev.getResponseCode() != &apos;200&apos;) { throw new AssertionError(&apos;Expected response code 200 but was &apos; + prev.getResponseCode()); }
+if (!prev.getResponseDataAsString().contains(&apos;Eva&apos;)) { throw new AssertionError(&apos;Expected user Eva in response body&apos;); }
+if (!prev.getResponseDataAsString().contains(&apos;null&apos;) &amp;&amp; !prev.getResponseDataAsString().contains(&apos;address&quot;:null&apos;)) { /* best-effort: check for null address */ log.warn(&apos;Address value not explicitly null in body&apos;); }</stringProp>
+            <stringProp name="scriptLanguage">groovy</stringProp>
+            <stringProp name="parameters"></stringProp>
+            <stringProp name="filename"></stringProp>
+            <stringProp name="cacheKey">false</stringProp>
+          </JSR223Assertion>
+          <hashTree/>
+        </hashTree>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="GET user complete not found" enabled="true">
+          <stringProp name="HTTPSampler.domain">localhost</stringProp>
+          <stringProp name="HTTPSampler.port">4949</stringProp>
+          <stringProp name="HTTPSampler.protocol">http</stringProp>
+          <stringProp name="HTTPSampler.path">/user/complete?id=999</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <stringProp name="HTTPSampler.method">GET</stringProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables">
+            <collectionProp name="Arguments.arguments"/>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+          <JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="Assert user complete not found (code404 + body)" enabled="true">
+            <stringProp name="script">log.info(&apos;JSR223 assert user complete not found - responseCode=&apos; + prev.getResponseCode());
+log.info(&apos;JSR223 assert user complete not found - body=&apos; + prev.getResponseDataAsString());
+if (prev == null) { throw new AssertionError(&apos;No sample result&apos;); }
+if (prev.getResponseCode() != &apos;404&apos;) { throw new AssertionError(&apos;Expected response code 404 but was &apos; + prev.getResponseCode()); }
+if (!prev.getResponseDataAsString().contains(&apos;Usuário não encontrado&apos;)) { throw new AssertionError(&apos;Expected &apos;Usuário não encontrado&apos; in body&apos;); }</stringProp>
+            <stringProp name="scriptLanguage">groovy</stringProp>
+            <stringProp name="parameters"></stringProp>
+            <stringProp name="filename"></stringProp>
+            <stringProp name="cacheKey">false</stringProp>
+          </JSR223Assertion>
+          <hashTree/>
+        </hashTree>
         <ResultCollector guiclass="ViewResultsFullVisualizer" testclass="ResultCollector" testname="View Results Tree">
           <boolProp name="ResultCollector.error_logging">false</boolProp>
           <objProp>

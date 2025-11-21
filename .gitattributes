@@ -1,1 +1,9 @@
-*.jmx text eol=lf
+# Normalize line endings for key project files to LF to avoid CRLF->LF warnings
+postman/collection-demo-api.json text eol=lf
+selenium-tests/*.side text eol=lf
+jmeter-tests/*.jmx text eol=lf
+docs/*.puml text eol=lf
+*.md text eol=lf
+# Ensure text files are normalized by Git
+* text=auto
+

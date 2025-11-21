@@ -1,0 +1,228 @@
+{
+  "id": "demo-project",
+  "version": "1.0",
+  "name": "Demo API - Selenium IDE Project",
+  "url": "http://localhost:4949",
+  "tests": [
+    {
+      "id": "test-get-user-exists",
+      "name": "Get user exists",
+      "commands": [
+        {
+          "id": "c1",
+          "comment": "",
+          "command": "open",
+          "target": "/user?id=1",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c2",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=pre",
+          "targets": [],
+          "value": "Ida"
+        }
+      ]
+    },
+    {
+      "id": "test-get-user-not-found",
+      "name": "Get user not found",
+      "commands": [
+        {
+          "id": "c1",
+          "comment": "",
+          "command": "open",
+          "target": "/user?id=99",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c2",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=pre",
+          "targets": [],
+          "value": "User not found"
+        }
+      ]
+    },
+    {
+      "id": "test-get-users-list",
+      "name": "Get all users - /users",
+      "commands": [
+        {
+          "id": "c1",
+          "comment": "",
+          "command": "open",
+          "target": "/users",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c2",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=pre",
+          "targets": [],
+          "value": "Ida"
+        },
+        {
+          "id": "c3",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=pre",
+          "targets": [],
+          "value": "Hans"
+        }
+      ]
+    },
+    {
+      "id": "test-get-user-address-exists",
+      "name": "Get user address - exists",
+      "commands": [
+        {
+          "id": "c1",
+          "comment": "",
+          "command": "open",
+          "target": "/user/address?userId=1",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c2",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=pre",
+          "targets": [],
+          "value": "São Paulo"
+        }
+      ]
+    },
+    {
+      "id": "test-get-user-address-not-found",
+      "name": "Get user address - not found",
+      "commands": [
+        {
+          "id": "c1",
+          "comment": "",
+          "command": "open",
+          "target": "/user/address?userId=999",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c2",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=pre",
+          "targets": [],
+          "value": "Endereço não encontrado para o usuário 999"
+        }
+      ]
+    },
+    {
+      "id": "test-get-user-complete-3",
+      "name": "Get user complete - id=3 (exists with address)",
+      "commands": [
+        {
+          "id": "c1",
+          "comment": "",
+          "command": "open",
+          "target": "/user/complete?id=3",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c2",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=pre",
+          "targets": [],
+          "value": "Lars"
+        },
+        {
+          "id": "c3",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=pre",
+          "targets": [],
+          "value": "Belo Horizonte"
+        }
+      ]
+    },
+    {
+      "id": "test-get-user-complete-5",
+      "name": "Get user complete - id=5 (exists no address)",
+      "commands": [
+        {
+          "id": "c1",
+          "comment": "",
+          "command": "open",
+          "target": "/user/complete?id=5",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c2",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=pre",
+          "targets": [],
+          "value": "Eva"
+        },
+        {
+          "id": "c3",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=pre",
+          "targets": [],
+          "value": "null"
+        }
+      ]
+    },
+    {
+      "id": "test-get-user-complete-999",
+      "name": "Get user complete - id=999 (not found)",
+      "commands": [
+        {
+          "id": "c1",
+          "comment": "",
+          "command": "open",
+          "target": "/user/complete?id=999",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c2",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=pre",
+          "targets": [],
+          "value": "Usuário não encontrado"
+        }
+      ]
+    }
+  ],
+  "suites": [
+    {
+      "id": "suite-1",
+      "name": "Default Suite",
+      "tests": [
+        "test-get-user-exists",
+        "test-get-user-not-found",
+        "test-get-users-list",
+        "test-get-user-address-exists",
+        "test-get-user-address-not-found",
+        "test-get-user-complete-3",
+        "test-get-user-complete-5",
+        "test-get-user-complete-999"
+      ]
+    }
+  ],
+  "urls": [
+    "http://localhost:4949"
+  ],
+  "plugins": []
+}
